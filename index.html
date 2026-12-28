@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Search</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-row">
+        <div>
+          <h1 class="brand">Company Search</h1>
+          <p class="tagline">Search Indian company records by name, former name, or CIN.</p>
+        </div>
+        <div class="dataset-badge" id="dataset-badge" aria-live="polite">Loading…</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="search-panel" aria-label="Search and filter companies">
+      <form id="search-form" role="search" novalidate>
+        <label class="sr-only" for="search-input">Search by company name, former name, or CIN</label>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"></circle>
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Name, old name, or CIN"
+            aria-describedby="search-hint"
+          >
+          <button
+            id="clear-search-btn"
+            type="button"
+            class="clear-input-btn"
+            aria-label="Clear search"
+            hidden
+          >&times;</button>
+        </div>
+
+        <div class="controls-row">
+          <div class="filters-row">
+            <div class="filter-group">
+              <label for="state-filter">State</label>
+              <select id="state-filter" disabled>
+                <option value="">All states</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="status-filter">Status</label>
+              <select id="status-filter" disabled>
+                <option value="">All statuses</option>
+              </select>
+            </div>
+
+            <button id="reset-filters-btn" type="button" class="btn btn-link reset-btn" hidden>
+              Reset
+            </button>
+          </div>
+
+          <div class="examples-row" id="search-hint">
+            <span class="examples-label">Try:</span>
+            <button type="button" class="chip" data-query="Jaldhara Healthcare Private Limited">Jaldhara Healthcare</button>
+            <button type="button" class="chip" data-query="Vasundhara Chemicals">Vasundhara Chemicals</button>
+            <button type="button" class="chip" data-query="Everline Foods Pvt Ltd">Everline Foods Pvt Ltd</button>
+            <button type="button" class="chip" data-query="U63241UP2023PTC100000">U63241UP2023PTC100000</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <div id="notice-area" aria-live="polite"></div>
+
+    <div class="results-meta" id="results-meta" hidden>
+      <p id="results-count"></p>
+      <span class="keyboard-hint">Press <kbd>/</kbd> to search, <kbd>Esc</kbd> to clear</span>
+    </div>
+
+    <section id="results-list" class="results-list" aria-live="polite" aria-label="Search results">
+      <div class="state-block" id="loading-state">
+        <p class="state-title">Loading company records…</p>
+        <p class="state-desc">Reading companies.csv into your browser.</p>
+      </div>
+    </section>
+
+    <div class="load-more-wrap" id="load-more-wrap" hidden>
+      <button id="load-more-btn" type="button" class="btn btn-secondary">Show more</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Sample register of 600 fictional Indian companies. All search runs locally in your browser.</p>
+    </div>
+  </footer>
+
+  <script src="search.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
